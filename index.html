@@ -23,17 +23,42 @@
         </label>
       </p>
       <input type="text" id="activity" name="activity" placeholder="예: 복싱" />
+
+      <p>
+        <label for="first-step">
+          그 활동을 시작하기 위해 할 수 있는 가장 작은 행동은 무엇인가요?
+        </label>
+      </p>
+      <input
+        type="text"
+        id="first-step"
+        name="first-step"
+        placeholder="예: 복싱 체험 수업이 있는지 물어보기"
+      />
+
+      <p>
+        <button type="button" id="preview-button">내 첫걸음 확인하기</button>
+      </p>
+      <p id="preview" aria-live="polite"></p>
     </main>
-    <p>
-      <label for="first-step">
-        그 활동을 시작하기 위해 할 수 있는 가장 작은 행동은 무엇인가요?
-      </label>
-    </p>
-    <input
-      type="text"
-      id="first-step"
-      name="first-step"
-      placeholder="예: 복싱 체험 수업이 있는지 물어보기"
-    />
+
+    <script>
+      const activityInput = document.getElementById("activity");
+      const firstStepInput = document.getElementById("first-step");
+      const previewButton = document.getElementById("preview-button");
+      const preview = document.getElementById("preview");
+
+      previewButton.addEventListener("click", () => {
+        const activity = activityInput.value.trim();
+        const firstStep = firstStepInput.value.trim();
+
+        if (!activity || !firstStep) {
+          preview.textContent = "해보고 싶은 활동과 첫걸음을 모두 적어 주세요.";
+          return;
+        }
+
+        preview.textContent = `해보고 싶은 활동: ${activity} / 첫걸음: ${firstStep}`;
+      });
+    </script>
   </body>
 </html>

@@ -38,27 +38,78 @@
 
       <p>
         <button type="button" id="preview-button">내 첫걸음 확인하기</button>
+        <button type="button" id="save-button">저장하기</button>
       </p>
       <p id="preview" aria-live="polite"></p>
+      <p id="status" role="status"></p>
     </main>
 
     <script>
       const activityInput = document.getElementById("activity");
       const firstStepInput = document.getElementById("first-step");
       const previewButton = document.getElementById("preview-button");
+      const saveButton = document.getElementById("save-button");
       const preview = document.getElementById("preview");
+      const statusMessage = document.getElementById("status");
+      const storageKey = "just-try-it:first-step";
 
-      previewButton.addEventListener("click", () => {
+      function readInputs() {
         const activity = activityInput.value.trim();
         const firstStep = firstStepInput.value.trim();
 
         if (!activity || !firstStep) {
-          preview.textContent = "해보고 싶은 활동과 첫걸음을 모두 적어 주세요.";
+          preview.textContent = "";
+          statusMessage.textContent =
+            "해보고 싶은 활동과 첫걸음을 모두 적어 주세요.";
+          return null;
+        }
+
+        return { activity, firstStep };
+      }
+
+      function showPreview({ activity, firstStep }) {
+        preview.textContent = `해보고 싶은 활동: ${activity} / 첫걸음: ${firstStep}`;
+      }
+
+      previewButton.addEventListener("click", () => {
+        statusMessage.textContent = "";
+        const entry = readInputs();
+
+        if (entry) {
+          showPreview(entry);
+        }
+      });
+
+      saveButton.addEventListener("click", () => {
+        const entry = readInputs();
+
+        if (!entry) {
           return;
         }
 
-        preview.textContent = `해보고 싶은 활동: ${activity} / 첫걸음: ${firstStep}`;
+        showPreview(entry);
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(entry));
+          statusMessage.textContent = "첫걸음을 이 브라우저에 저장했어요.";
+        } catch {
+          statusMessage.textContent = "이 브라우저에 저장하지 못했어요.";
+        }
       });
+
+      // 페이지를 다시 열면 마지막으로 저장한 내용을 불러옵니다.
+      try {
+        const savedEntry = localStorage.getItem(storageKey);
+
+        if (savedEntry) {
+          const entry = JSON.parse(savedEntry);
+          activityInput.value = entry.activity;
+          firstStepInput.value = entry.firstStep;
+          showPreview(entry);
+        }
+      } catch {
+        statusMessage.textContent = "저장한 내용을 불러오지 못했어요.";
+      }
     </script>
   </body>
 </html>

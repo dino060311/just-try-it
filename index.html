@@ -22,7 +22,13 @@
           잘할 필요도, 오래 할 필요도 없다면 무엇을 한 번 해보고 싶으신가요?
         </label>
       </p>
-      <input type="text" id="activity" name="activity" placeholder="예: 복싱" />
+      <input
+        type="text"
+        id="activity"
+        name="activity"
+        placeholder="예: 복싱"
+        autocomplete="off"
+      />
 
       <p>
         <label for="first-step">
@@ -34,11 +40,15 @@
         id="first-step"
         name="first-step"
         placeholder="예: 복싱 체험 수업이 있는지 물어보기"
+        autocomplete="off"
       />
 
       <p>
         <button type="button" id="preview-button">내 첫걸음 확인하기</button>
         <button type="button" id="save-button">저장하기</button>
+        <button type="button" id="delete-button" disabled>
+          저장한 기록 지우기
+        </button>
       </p>
       <p id="preview" aria-live="polite"></p>
       <p id="status" role="status"></p>
@@ -49,6 +59,7 @@
       const firstStepInput = document.getElementById("first-step");
       const previewButton = document.getElementById("preview-button");
       const saveButton = document.getElementById("save-button");
+      const deleteButton = document.getElementById("delete-button");
       const preview = document.getElementById("preview");
       const statusMessage = document.getElementById("status");
       const storageKey = "just-try-it:first-step";
@@ -91,17 +102,29 @@
 
         try {
           localStorage.setItem(storageKey, JSON.stringify(entry));
+          deleteButton.disabled = false;
           statusMessage.textContent = "첫걸음을 이 브라우저에 저장했어요.";
         } catch {
           statusMessage.textContent = "이 브라우저에 저장하지 못했어요.";
         }
       });
 
-      // 페이지를 다시 열면 마지막으로 저장한 내용을 불러옵니다.
+      deleteButton.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(storageKey);
+          deleteButton.disabled = true;
+          statusMessage.textContent =
+            "저장한 기록을 지웠어요. 입력칸에 적은 내용은 그대로 남아 있어요.";
+        } catch {
+          statusMessage.textContent = "저장한 기록을 지우지 못했어요.";
+        }
+      });
+
       try {
         const savedEntry = localStorage.getItem(storageKey);
 
-        if (savedEntry) {
+        if (savedEntry !== null) {
+          deleteButton.disabled = false;
           const entry = JSON.parse(savedEntry);
           activityInput.value = entry.activity;
           firstStepInput.value = entry.firstStep;

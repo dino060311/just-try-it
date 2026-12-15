@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #f5f7f4;
+  color: #202820;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d8e0d7;
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+#reflection-hint {
+  color: #4f5e51;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #79877a;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin: 0 4px 8px 0;
+  padding: 8px 12px;
+  border: 1px solid #79877a;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+#save-button {
+  background: #285a40;
+  border-color: #285a40;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.55;
+}
+
+:where(input, textarea, button):focus-visible {
+  outline: 2px solid #285a40;
+  outline-offset: 3px;
+}
+
+#preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#preview:not(:empty) {
+  padding: 12px;
+  border-radius: 6px;
+  background: #edf4ee;
+}

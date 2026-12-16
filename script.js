@@ -1,0 +1,86 @@
+const activityInput = document.getElementById("activity");
+const firstStepInput = document.getElementById("first-step");
+const reflectionInput = document.getElementById("reflection");
+const previewButton = document.getElementById("preview-button");
+const saveButton = document.getElementById("save-button");
+const deleteButton = document.getElementById("delete-button");
+const preview = document.getElementById("preview");
+const statusMessage = document.getElementById("status");
+const storageKey = "just-try-it:first-step";
+
+function readInputs() {
+  const activity = activityInput.value.trim();
+  const firstStep = firstStepInput.value.trim();
+  const reflection = reflectionInput.value.trim();
+
+  if (!activity || !firstStep) {
+    preview.textContent = "";
+    statusMessage.textContent = "해보고 싶은 활동과 첫걸음을 모두 적어 주세요.";
+    return null;
+  }
+
+  return { activity, firstStep, reflection };
+}
+
+function showPreview({ activity, firstStep, reflection }) {
+  const lines = [`해보고 싶은 활동: ${activity}`, `첫걸음: ${firstStep}`];
+
+  if (reflection) {
+    lines.push(`해본 소감: ${reflection}`);
+  }
+
+  preview.textContent = lines.join("\n");
+}
+
+previewButton.addEventListener("click", () => {
+  statusMessage.textContent = "";
+  const entry = readInputs();
+
+  if (entry) {
+    showPreview(entry);
+  }
+});
+
+saveButton.addEventListener("click", () => {
+  const entry = readInputs();
+
+  if (!entry) {
+    return;
+  }
+
+  showPreview(entry);
+
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(entry));
+    deleteButton.disabled = false;
+    statusMessage.textContent = "기록을 이 브라우저에 저장했어요.";
+  } catch {
+    statusMessage.textContent = "이 브라우저에 저장하지 못했어요.";
+  }
+});
+
+deleteButton.addEventListener("click", () => {
+  try {
+    localStorage.removeItem(storageKey);
+    deleteButton.disabled = true;
+    statusMessage.textContent =
+      "저장한 기록을 지웠어요. 입력칸에 적은 내용은 그대로 남아 있어요.";
+  } catch {
+    statusMessage.textContent = "저장한 기록을 지우지 못했어요.";
+  }
+});
+
+try {
+  const savedEntry = localStorage.getItem(storageKey);
+
+  if (savedEntry !== null) {
+    deleteButton.disabled = false;
+    const entry = JSON.parse(savedEntry);
+    activityInput.value = entry.activity;
+    firstStepInput.value = entry.firstStep;
+    reflectionInput.value = entry.reflection ?? "";
+    showPreview(entry);
+  }
+} catch {
+  statusMessage.textContent = "저장한 내용을 불러오지 못했어요.";
+}

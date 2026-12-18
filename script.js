@@ -60,6 +60,11 @@ saveButton.addEventListener("click", () => {
 });
 
 deleteButton.addEventListener("click", () => {
+  const shouldDelete = window.confirm("이 브라우저에 저장한 기록을 지울까요?");
+
+  if (!shouldDelete) {
+    return;
+  }
   try {
     localStorage.removeItem(storageKey);
     deleteButton.disabled = true;

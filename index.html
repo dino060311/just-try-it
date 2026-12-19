@@ -51,10 +51,15 @@
 
       <p>
         <button type="button" id="preview-button">내 첫걸음 확인하기</button>
-        <button type="button" id="save-button">저장하기</button>
+        <button type="button" id="save-button" aria-describedby="storage-hint">
+          저장하기
+        </button>
         <button type="button" id="delete-button" disabled>
           저장한 기록 지우기
         </button>
+      </p>
+      <p id="storage-hint">
+        이 브라우저에는 기록 한 건만 남아요. 새로 저장하면 이전 기록이 바뀌어요.
       </p>
       <p id="preview" aria-live="polite"></p>
       <p id="status" role="status"></p>

@@ -13,9 +13,17 @@ function readInputs() {
   const firstStep = firstStepInput.value.trim();
   const reflection = reflectionInput.value.trim();
 
-  if (!activity || !firstStep) {
+  if (!activity) {
     preview.textContent = "";
-    statusMessage.textContent = "해보고 싶은 활동과 첫걸음을 모두 적어 주세요.";
+    statusMessage.textContent = "해보고 싶은 활동을 적어 주세요.";
+    activityInput.focus();
+    return null;
+  }
+
+  if (!firstStep) {
+    preview.textContent = "";
+    statusMessage.textContent = "활동을 시작하기 위한 첫걸음을 적어 주세요.";
+    firstStepInput.focus();
     return null;
   }
 
@@ -65,6 +73,7 @@ deleteButton.addEventListener("click", () => {
   if (!shouldDelete) {
     return;
   }
+
   try {
     localStorage.removeItem(storageKey);
     deleteButton.disabled = true;

@@ -98,3 +98,10 @@ try {
 } catch {
   statusMessage.textContent = "저장한 내용을 불러오지 못했어요.";
 }
+
+[activityInput, firstStepInput, reflectionInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    preview.textContent = "";
+    statusMessage.textContent = "";
+  });
+});

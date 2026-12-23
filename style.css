@@ -82,3 +82,22 @@ button:disabled {
   border-radius: 6px;
   background: #edf4ee;
 }
+
+details {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border: 1px solid #d8e0d7;
+  border-radius: 8px;
+  background: #f5f7f4;
+}
+
+details summary {
+  color: #285a40;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details summary:focus-visible {
+  outline: 2px solid #285a40;
+  outline-offset: 4px;
+}

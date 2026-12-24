@@ -105,3 +105,20 @@ try {
     statusMessage.textContent = "";
   });
 });
+
+const fillExampleButton = document.getElementById("fill-example-button");
+
+fillExampleButton.addEventListener("click", () => {
+  if (activityInput.value.trim() || firstStepInput.value.trim()) {
+    statusMessage.textContent =
+      "이미 적은 내용이 있어요. 예시를 넣으려면 활동과 첫걸음 칸을 비워 주세요.";
+    return;
+  }
+
+  activityInput.value = "복싱";
+  firstStepInput.value = "체험 수업이 있는지 물어보기";
+  preview.textContent = "";
+  statusMessage.textContent =
+    "예시를 채웠어요. 그대로 미리 보거나 원하는 내용으로 바꿔 보세요.";
+  activityInput.focus();
+});

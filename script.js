@@ -122,3 +122,32 @@ fillExampleButton.addEventListener("click", () => {
     "예시를 채웠어요. 그대로 미리 보거나 원하는 내용으로 바꿔 보세요.";
   activityInput.focus();
 });
+
+const clearInputsButton = document.getElementById("clear-inputs-button");
+
+clearInputsButton.addEventListener("click", () => {
+  const inputs = [activityInput, firstStepInput, reflectionInput];
+
+  if (!inputs.some((input) => input.value !== "")) {
+    statusMessage.textContent = "입력칸이 이미 비어 있어요.";
+    activityInput.focus();
+    return;
+  }
+
+  const shouldClear = window.confirm(
+    "입력칸을 비울까요? 이 브라우저에 저장한 기록은 그대로 남아요.",
+  );
+
+  if (!shouldClear) {
+    return;
+  }
+
+  inputs.forEach((input) => {
+    input.value = "";
+  });
+
+  preview.textContent = "";
+  statusMessage.textContent =
+    "입력칸을 비웠어요. 저장한 기록은 변경되지 않았어요.";
+  activityInput.focus();
+});

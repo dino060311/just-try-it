@@ -151,3 +151,38 @@ clearInputsButton.addEventListener("click", () => {
     "입력칸을 비웠어요. 저장한 기록은 변경되지 않았어요.";
   activityInput.focus();
 });
+
+const loadButton = document.getElementById("load-button");
+
+loadButton.addEventListener("click", () => {
+  try {
+    const savedEntry = localStorage.getItem(storageKey);
+
+    if (savedEntry === null) {
+      statusMessage.textContent = "아직 저장한 기록이 없어요.";
+      return;
+    }
+
+    const { activity, firstStep, reflection = "" } = JSON.parse(savedEntry);
+
+    const hasDifferentInput =
+      (activityInput.value !== "" && activityInput.value !== activity) ||
+      (firstStepInput.value !== "" && firstStepInput.value !== firstStep) ||
+      (reflectionInput.value !== "" && reflectionInput.value !== reflection);
+
+    if (
+      hasDifferentInput &&
+      !window.confirm("지금 적은 내용 대신 저장한 기록을 불러올까요?")
+    ) {
+      return;
+    }
+
+    activityInput.value = activity;
+    firstStepInput.value = firstStep;
+    reflectionInput.value = reflection;
+    showPreview({ activity, firstStep, reflection });
+    statusMessage.textContent = "마지막으로 저장한 기록을 불러왔어요.";
+  } catch {
+    statusMessage.textContent = "저장한 기록을 불러오지 못했어요.";
+  }
+});

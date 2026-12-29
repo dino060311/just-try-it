@@ -101,3 +101,29 @@ details summary:focus-visible {
   outline: 2px solid #285a40;
   outline-offset: 4px;
 }
+
+fieldset {
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 12px;
+  border: 1px solid #d8e0d7;
+  border-radius: 8px;
+}
+
+fieldset legend {
+  padding: 0 6px;
+  color: #285a40;
+  font-weight: 600;
+}
+
+fieldset button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#storage-hint {
+  margin: 4px 0 0;
+  color: #4f5e51;
+  font-size: 0.9rem;
+}

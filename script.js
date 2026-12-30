@@ -4,6 +4,7 @@ const reflectionInput = document.getElementById("reflection");
 const previewButton = document.getElementById("preview-button");
 const saveButton = document.getElementById("save-button");
 const deleteButton = document.getElementById("delete-button");
+const loadButton = document.getElementById("load-button");
 const preview = document.getElementById("preview");
 const statusMessage = document.getElementById("status");
 const storageKey = "just-try-it:first-step";
@@ -61,6 +62,7 @@ saveButton.addEventListener("click", () => {
   try {
     localStorage.setItem(storageKey, JSON.stringify(entry));
     deleteButton.disabled = false;
+    loadButton.disabled = false;
     statusMessage.textContent = "기록을 이 브라우저에 저장했어요.";
   } catch {
     statusMessage.textContent = "이 브라우저에 저장하지 못했어요.";
@@ -77,6 +79,7 @@ deleteButton.addEventListener("click", () => {
   try {
     localStorage.removeItem(storageKey);
     deleteButton.disabled = true;
+    loadButton.disabled = true;
     statusMessage.textContent =
       "저장한 기록을 지웠어요. 입력칸에 적은 내용은 그대로 남아 있어요.";
   } catch {
@@ -89,6 +92,7 @@ try {
 
   if (savedEntry !== null) {
     deleteButton.disabled = false;
+    loadButton.disabled = false;
     const entry = JSON.parse(savedEntry);
     activityInput.value = entry.activity;
     firstStepInput.value = entry.firstStep;
@@ -151,8 +155,6 @@ clearInputsButton.addEventListener("click", () => {
     "입력칸을 비웠어요. 저장한 기록은 변경되지 않았어요.";
   activityInput.focus();
 });
-
-const loadButton = document.getElementById("load-button");
 
 loadButton.addEventListener("click", () => {
   try {

@@ -1,7 +1,7 @@
 const activityInput = document.getElementById("activity");
 const firstStepInput = document.getElementById("first-step");
 const reflectionInput = document.getElementById("reflection");
-const previewButton = document.getElementById("preview-button");
+const entryForm = document.getElementById("entry-form");
 const saveButton = document.getElementById("save-button");
 const deleteButton = document.getElementById("delete-button");
 const loadButton = document.getElementById("load-button");
@@ -41,8 +41,10 @@ function showPreview({ activity, firstStep, reflection }) {
   preview.textContent = lines.join("\n");
 }
 
-previewButton.addEventListener("click", () => {
+entryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
   statusMessage.textContent = "";
+
   const entry = readInputs();
 
   if (entry) {
